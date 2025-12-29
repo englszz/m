@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massiel ღ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a0a0f 0%, #2d1b1e 50%, #1a0a0f 100%);
+            color: #f4e4e6;
+            overflow-x: hidden;
+        }
+
+        /* Pantalla inicial */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a0a0f 0%, #2d1b1e 50%, #1a0a0f 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        .intro-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-title {
+            font-size: 3.5rem;
+            color: #c94c4c;
+            text-shadow: 0 0 30px rgba(201, 76, 76, 0.6);
+            margin-bottom: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .intro-button {
+            padding: 1.5rem 3rem;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #8b0000 0%, #c94c4c 100%);
+            color: white;
+            border: 3px solid #c94c4c;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            box-shadow: 0 10px 40px rgba(201, 76, 76, 0.5);
+            transition: all 0.3s ease;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .intro-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(201, 76, 76, 0.8);
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 10px 40px rgba(201, 76, 76, 0.5); }
+            50% { box-shadow: 0 10px 60px rgba(201, 76, 76, 0.9); }
+        }
+
+        .exploding-heart {
+            position: fixed;
+            font-size: 2rem;
+            color: #c94c4c;
+            pointer-events: none;
+            z-index: 10000;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Contenido principal */
+        .main-content {
+            opacity: 0;
+            transition: opacity 1s ease 1s;
+        }
+
+        .main-content.show {
+            opacity: 1;
+        }
+
+        /* Sección de Inicio */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(ellipse at center, rgba(139, 0, 0, 0.2) 0%, transparent 70%);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><path d="M0,400 Q300,200 600,400 T1200,400" fill="none" stroke="rgba(139,0,0,0.1)" stroke-width="2"/></svg>');
+            opacity: 0.3;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            color: #c94c4c;
+            text-shadow: 0 0 20px rgba(201, 76, 76, 0.5);
+            margin-bottom: 1rem;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #e8b4b8;
+            margin-bottom: 3rem;
+            animation: fadeIn 2.5s ease-in;
+        }
+
+.gif-container {
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 80vh;
+    border: 3px solid #8b0000;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(139, 0, 0, 0.6);
+    animation: fadeIn 3s ease-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Secciones de contenido */
+        .content-section {
+            min-height: 100vh;
+            padding: 5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: #c94c4c;
+            text-align: center;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(201, 76, 76, 0.4);
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: #e8b4b8;
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+        }
+
+        /* Tarjetas de canciones */
+        .songs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .song-card {
+            background: linear-gradient(145deg, #2d1b1e 0%, #1a0a0f 100%);
+            border: 2px solid #5a2c2c;
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .song-card:hover {
+            transform: translateY(-10px);
+            border-color: #c94c4c;
+            box-shadow: 0 10px 30px rgba(201, 76, 76, 0.4);
+        }
+
+        .album-cover {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #5a2c2c 0%, #8b0000 100%);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .song-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #f4e4e6;
+            margin-bottom: 0.5rem;
+        }
+
+        .song-artist {
+            font-size: 1rem;
+            color: #c94c4c;
+            font-style: italic;
+        }
+
+        /* Playlist especial */
+        .playlist-container {
+            background: linear-gradient(145deg, #2d1b1e 0%, #1a0a0f 100%);
+            border: 3px solid #8b0000;
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 900px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(139, 0, 0, 0.3);
+        }
+
+        .playlist-item {
+            background: rgba(90, 44, 44, 0.3);
+            border-left: 4px solid #c94c4c;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .playlist-item:hover {
+            background: rgba(90, 44, 44, 0.5);
+            transform: translateX(10px);
+            border-left-width: 8px;
+        }
+
+        .playlist-song-title {
+            font-size: 1.4rem;
+            color: #f4e4e6;
+            margin-bottom: 0.3rem;
+            font-weight: bold;
+        }
+
+        .playlist-song-artist {
+            font-size: 1rem;
+            color: #e8b4b8;
+        }
+
+        /* Corazones flotantes */
+        .heart {
+            position: fixed;
+            color: #c94c4c;
+            font-size: 2rem;
+            opacity: 0;
+            animation: floatHeart 6s ease-in infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .intro-title {
+                font-size: 2.5rem;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .gif-container {
+                width: 300px;
+                height: 300px;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla Inicial -->
+    <div class="intro-screen" id="introScreen">
+        <h1 class="intro-title">LOOoooOove</h1>
+        <button class="intro-button" onclick="revelarMensaje()">Enamorao de ti </button>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div class="main-content" id="mainContent">
+    <section class="hero-section">
+        <h1 class="hero-title">𝕾𝖈𝖆𝖗𝖑𝖊𝖙𝖙</h1>
+        <p class="hero-subtitle">En honor de la música, que es lo más importante <br>para mí, quise hacerte este detalle. Te amo con mi alma, bae.</p>
+        <div class="gif-container">
+<img src="amorrr.gif" style="border-radius: 20px; display: block;">    </section>
+
+    <section class="content-section">
+        <h2 class="section-title">Mensaje en canciones </h2>
+        <p class="section-description">Lee los títulos y descubre lo que quiero decirte...</p>
+        
+        <div class="songs-grid">
+            <!-- Canción 1 -->
+            <a href="https://open.spotify.com/track/7yNK27ZTpHew0c55VvIJgm?si=879609cc2adc4c49" class="song-card" target="_blank">
+                <div class="album-cover">
+                     <img src="darkfantasy.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                </div>
+                <div class="song-title">Dark Fantasy</div>
+                <div class="song-artist">Kanye West</div>
+            </a>
+
+            <!-- Canción 2 -->
+            <a href="https://open.spotify.com/track/25KybV9BOUlvcnv7nN3Pyo?si=c12040c498c949ef" class="song-card" target="_blank">
+                <div class="album-cover">
+                 <img src="inthenight.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                </div>
+                <div class="song-title">In The Night</div>
+                <div class="song-artist">The Weeknd</div>
+            </a>
+
+            <!-- Canción 3 -->
+            <a href="https://open.spotify.com/track/3REQkt60mafExNVnJehMdL?si=4ee29432030343e6" class="song-card" target="_blank">
+                <div class="album-cover">
+                 <img src="makemestay.jpg" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                </div>
+                <div class="song-title">Make Me Stay</div>
+                <div class="song-artist">Sonder</div>
+            </a>
+
+            <!-- Canción 4 -->
+            <a href="https://open.spotify.com/track/1s9DTymg5UQrdorZf43JQm?si=f0f87fa46449417e" class="song-card" target="_blank">
+                <div class="album-cover">
+                <img src="fellinluv.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                </div>
+                <div class="song-title">Fell In Luv</div>
+                <div class="song-artist">Playboi Carti, Bryson Tiller</div>
+            </a>
+
+            <!-- Canción 5 -->
+            <a href="https://open.spotify.com/track/3aJkV6DUTSCqOwVwaBDG9B?si=1129bbb1f53b4cc4" class="song-card" target="_blank">
+                <div class="album-cover">
+                 <img src="withyou.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                </div>
+                <div class="song-title">With You</div>
+                <div class="song-artist">Drake, PARTYNEXTDOOR</div>
+            </a>
+
+            <!-- Canción 6 -->
+            <a href="https://open.spotify.com/track/2vy9Ry1TNjCD85TiCbTz0r?si=5e282e570ded4e1b" class="song-card" target="_blank">
+                <div class="album-cover">
+                 <img src="liability.png" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                </div>
+                <div class="song-title">Liability</div>
+                <div class="song-artist">Drake</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección: Playlist Personal -->
+    <section class="content-section">
+        <h2 class="section-title">Canciones Que Me Recuerdan a Ti</h2>
+        <p class="section-description">Cada una tiene un pedacito de nosotros...</p>
+        
+        <div class="playlist-container">
+            <!-- Canción 1 -->
+            <a href="https://open.spotify.com/track/1tkg4EHVoqnhR6iFEXb60y?si=12b4cc6756f8466f" class="playlist-item" target="_blank">
+                <div class="playlist-song-title">What You Know Bout Love</div>
+                <div class="playlist-song-artist">Pop Smoke</div>
+            </a>
+
+            <!-- Canción 2 -->
+            <a href="https://open.spotify.com/track/6j8gTlbhj9KJSeypNcNAS9?si=dcb6444f2a424831" class="playlist-item" target="_blank">
+                <div class="playlist-song-title">Street Lights</div>
+                <div class="playlist-song-artist">Kanye West</div>
+            </a>
+
+            <!-- Canción 3 -->
+            <a href="https://open.spotify.com/track/4gh0ZnHzaTMT1sDga7Ek0N?si=e3d8a4bd37da4048" class="playlist-item" target="_blank">
+                <div class="playlist-song-title">sdp interlude</div>
+                <div class="playlist-song-artist">Travis Scott</div>
+            </a>
+
+            <!-- Canción 4 -->
+            <a href="https://open.spotify.com/track/5X69MOmlbEJQA49rwn2tjd?si=2b4e7cf0950b4e65" class="playlist-item" target="_blank">
+                <div class="playlist-song-title">Hustler Musik</div>
+                <div class="playlist-song-artist">Lil Wayne</div>
+            </a>
+
+            <!-- Canción 5 -->
+            <a href="https://open.spotify.com/track/1SRYeLTTfFC1nYtIMauYQc?si=b53791db55a94af1" class="playlist-item" target="_blank">
+                <div class="playlist-song-title">Honey Bun</div>
+                <div class="playlist-song-artist">Kodak Black</div>
+            </a>
+        </div>
+    </section>
+
+
+<!-- Sección: Nuestro Blend -->
+<section class="content-section" style="min-height: auto; padding: 3rem 2rem;">
+    <h2 class="section-title">Así suenan mis sentimientos</h2>
+    <p class="section-description">Te hice esta playlist ♥</p>
+    
+    <div style="
+        max-width: 600px;
+        width: 100%;
+        background: linear-gradient(145deg, #2d1b1e 0%, #1a0a0f 100%);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 3px solid #8b0000;
+        box-shadow: 0 0 40px rgba(139, 0, 0, 0.3);
+    ">
+        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/4QjJt2zWMoWk4da3qQENVR?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+</section>
+</div>
+
+
+    <script>
+        function revelarMensaje() {
+            const button = event.target;
+            const rect = button.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            // Crear explosión de corazones
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('exploding-heart');
+                    heart.innerHTML = '♥';
+                    heart.style.left = centerX + 'px';
+                    heart.style.top = centerY + 'px';
+                    
+                    const angle = (Math.PI * 2 * i) / 30;
+                    const distance = 200 + Math.random() * 200;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+                    
+                    heart.style.setProperty('--tx', tx + 'px');
+                    heart.style.setProperty('--ty', ty + 'px');
+                    
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 30);
+            }
+
+            // Desvanecer pantalla inicial y mostrar contenido
+            setTimeout(() => {
+                document.getElementById('introScreen').classList.add('fade-out');
+                document.getElementById('mainContent').classList.add('show');
+                
+                setTimeout(() => {
+                    document.getElementById('introScreen').style.display = 'none';
+                }, 1000);
+            }, 1000);
+        }
+
+        // Crear corazones flotantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '♥';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 4 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Crear corazones cada cierto tiempo
+        setInterval(createHeart, 2000);
+
+        
+    </script>
+</body>
+</html>
